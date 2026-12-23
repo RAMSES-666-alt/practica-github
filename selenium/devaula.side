@@ -1,0 +1,63 @@
+{
+  "id": "devaula-selenium-ide",
+  "version": "2.0",
+  "name": "DevAula · Pruebas funcionales (Selenium IDE)",
+  "url": "http://localhost:8080",
+  "tests": [
+    {
+      "id": "smoke-portada",
+      "name": "Portada y navegación al catálogo",
+      "commands": [
+        { "id": "c1", "comment": "", "command": "open", "target": "/", "targets": [], "value": "" },
+        { "id": "c2", "comment": "", "command": "assertText", "target": "css=h1", "targets": [], "value": "Aprende programación y testing construyendo proyectos reales" },
+        { "id": "c3", "comment": "", "command": "click", "target": "linkText=Cursos", "targets": [], "value": "" },
+        { "id": "c4", "comment": "", "command": "assertText", "target": "css=h1", "targets": [], "value": "Catálogo de cursos" },
+        { "id": "c5", "comment": "", "command": "assertText", "target": "css=.resultado-conteo", "targets": [], "value": "6 cursos encontrados" }
+      ]
+    },
+    {
+      "id": "buscar-y-filtrar",
+      "name": "Buscar curso y filtrar por nivel",
+      "commands": [
+        { "id": "c1", "comment": "", "command": "open", "target": "/cursos", "targets": [], "value": "" },
+        { "id": "c2", "comment": "", "command": "type", "target": "id=buscarCursos", "targets": [], "value": "selenium" },
+        { "id": "c3", "comment": "", "command": "click", "target": "css=form.buscador button[type=submit]", "targets": [], "value": "" },
+        { "id": "c4", "comment": "", "command": "assertText", "target": "css=.resultado-conteo span:first-child", "targets": [], "value": "2" },
+        { "id": "c5", "comment": "", "command": "click", "target": "linkText=Avanzado", "targets": [], "value": "" },
+        { "id": "c6", "comment": "", "command": "assertText", "target": "css=.resultado-conteo span:first-child", "targets": [], "value": "1" }
+      ]
+    },
+    {
+      "id": "detalle-e-inscripcion",
+      "name": "Detalle de curso e inscripción simulada",
+      "commands": [
+        { "id": "c1", "comment": "", "command": "open", "target": "/cursos/1", "targets": [], "value": "" },
+        { "id": "c2", "comment": "", "command": "assertText", "target": "css=h1", "targets": [], "value": "Java desde cero" },
+        { "id": "c3", "comment": "", "command": "click", "target": "id=btnInscribir", "targets": [], "value": "" },
+        { "id": "c4", "comment": "", "command": "assertText", "target": "id=estadoInscripcion", "targets": [], "value": "¡Listo! Tu inscripción simulada fue registrada. Te escribiremos con los siguientes pasos." }
+      ]
+    },
+    {
+      "id": "contacto-errores",
+      "name": "Contacto: validación de errores",
+      "commands": [
+        { "id": "c1", "comment": "", "command": "open", "target": "/contacto", "targets": [], "value": "" },
+        { "id": "c2", "comment": "", "command": "click", "target": "css=form.formulario button[type=submit]", "targets": [], "value": "" },
+        { "id": "c3", "comment": "", "command": "assertText", "target": "id=error-nombre", "targets": [], "value": "El nombre es obligatorio." },
+        { "id": "c4", "comment": "", "command": "assertText", "target": "id=error-correo", "targets": [], "value": "El correo electrónico es obligatorio." }
+      ]
+    }
+  ],
+  "suites": [
+    {
+      "id": "suite-devaula",
+      "name": "Suite funcional DevAula",
+      "persistSession": false,
+      "parallel": false,
+      "timeout": 300,
+      "tests": ["smoke-portada", "buscar-y-filtrar", "detalle-e-inscripcion", "contacto-errores"]
+    }
+  ],
+  "urls": ["http://localhost:8080/", "http://localhost:8080/cursos", "http://localhost:8080/cursos/1", "http://localhost:8080/contacto"],
+  "plugins": []
+}

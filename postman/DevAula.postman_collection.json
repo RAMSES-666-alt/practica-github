@@ -1,0 +1,249 @@
+{
+  "info": {
+    "name": "DevAula · Pruebas funcionales (semana 04)",
+    "description": "Colección de pruebas de integración de las páginas y formularios de DevAula. Ejecutar con la aplicación levantada en http://localhost:8080.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080"
+    }
+  ],
+  "item": [
+    {
+      "name": "01 · Portada",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Responde 200', () => pm.response.to.have.status(200));",
+              "pm.test('Muestra la marca y la capa SEO base', () => {",
+              "  pm.expect(pm.response.text()).to.include('DevAula');",
+              "  pm.expect(pm.response.text()).to.include('og:title');",
+              "  pm.expect(pm.response.text()).to.include('application/ld+json');",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/"
+      }
+    },
+    {
+      "name": "02 · Catálogo completo",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Responde 200', () => pm.response.to.have.status(200));",
+              "pm.test('Lista los seis cursos', () => {",
+              "  const html = pm.response.text();",
+              "  pm.expect(html).to.include('6 cursos disponibles');",
+              "  pm.expect(html).to.include('Java desde cero');",
+              "  pm.expect(html).to.include('Patrones de automatización con POM');",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/cursos"
+      }
+    },
+    {
+      "name": "03 · Buscar y filtrar por nivel",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Responde 200', () => pm.response.to.have.status(200));",
+              "pm.test('Devuelve un único curso intermedio de testing', () => {",
+              "  const html = pm.response.text();",
+              "  pm.expect(html).to.include('curso encontrado');",
+              "  pm.expect(html).to.include('<span>1</span>');",
+              "  pm.expect(html).to.include('Testing y automatización funcional');",
+              "  pm.expect(html).to.not.include('Java desde cero');",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/cursos?q=testing&nivel=Intermedio"
+      }
+    },
+    {
+      "name": "04 · Detalle de curso",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Responde 200', () => pm.response.to.have.status(200));",
+              "pm.test('Muestra la ficha y el temario', () => {",
+              "  const html = pm.response.text();",
+              "  pm.expect(html).to.include('Java desde cero');",
+              "  pm.expect(html).to.include('Temario del curso');",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/cursos/1"
+      }
+    },
+    {
+      "name": "05 · Curso inexistente (404 amigable)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Responde 404', () => pm.response.to.have.status(404));",
+              "pm.test('Muestra la página 404 con sugerencias', () => {",
+              "  const html = pm.response.text();",
+              "  pm.expect(html).to.include('Página no encontrada');",
+              "  pm.expect(html).to.include('Cursos sugeridos');",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/cursos/999"
+      }
+    },
+    {
+      "name": "06 · Ruta de aprendizaje",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Responde 200', () => pm.response.to.have.status(200));",
+              "pm.test('Presenta las cuatro fases', () => {",
+              "  const html = pm.response.text();",
+              "  pm.expect(html).to.include('Fase 1');",
+              "  pm.expect(html).to.include('Fase 4');",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/ruta"
+      }
+    },
+    {
+      "name": "07 · Acerca de",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Responde 200', () => pm.response.to.have.status(200));",
+              "pm.test('Muestra misión, visión e instructores', () => {",
+              "  const html = pm.response.text();",
+              "  pm.expect(html).to.include('Acerca de DevAula');",
+              "  pm.expect(html).to.include('Nuestra misión');",
+              "  pm.expect(html).to.include('Nuestro equipo docente');",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/acerca"
+      }
+    },
+    {
+      "name": "08 · Contacto válido",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Responde 200 tras la redirección', () => pm.response.to.have.status(200));",
+              "pm.test('Confirma el envío con el nombre', () => {",
+              "  const html = pm.response.text();",
+              "  pm.expect(html).to.include('¡Mensaje enviado!');",
+              "  pm.expect(html).to.include('Estudiante de prueba');",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/x-www-form-urlencoded" }
+        ],
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": [
+            { "key": "nombre", "value": "Estudiante de prueba" },
+            { "key": "correo", "value": "estudiante@devaula.pe" },
+            { "key": "mensaje", "value": "Hola, quiero información sobre el curso de Selenium WebDriver." }
+          ]
+        },
+        "url": "{{baseUrl}}/contacto"
+      }
+    },
+    {
+      "name": "09 · Contacto inválido",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Responde 200 con el formulario re-renderizado', () => pm.response.to.have.status(200));",
+              "pm.test('Muestra los errores por campo', () => {",
+              "  const html = pm.response.text();",
+              "  pm.expect(html).to.include('El nombre es obligatorio.');",
+              "  pm.expect(html).to.include('Ingresa un correo electrónico válido');",
+              "  pm.expect(html).to.include('al menos 10 caracteres');",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/x-www-form-urlencoded" }
+        ],
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": [
+            { "key": "nombre", "value": "" },
+            { "key": "correo", "value": "correo-malo" },
+            { "key": "mensaje", "value": "corto" }
+          ]
+        },
+        "url": "{{baseUrl}}/contacto"
+      }
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragmentos/layout :: head('Página no encontrada | DevAula', 'La página que buscas no existe. Vuelve al inicio o explora el catálogo de cursos de DevAula.')}"></head>
+<body class="pagina pagina--error">
+
+<a class="saltar-contenido" th:href="@{/#contenido}">Saltar al contenido principal</a>
+
+<header th:replace="~{fragmentos/layout :: cabecera('')}"></header>
+
+<main id="contenido" tabindex="-1">
+    <section class="seccion">
+        <div class="contenedor error-caja">
+            <p class="error-codigo" aria-hidden="true">404</p>
+            <h1>Página no encontrada</h1>
+            <p class="error-texto" th:text="${detalleError != null ? detalleError : 'La dirección que escribiste no existe o fue movida. Te ayudamos a encontrar tu curso.'}">
+                La dirección que escribiste no existe o fue movida.
+            </p>
+
+            <form class="buscador buscador--centrado" method="get" th:action="@{/cursos}" role="search">
+                <div class="buscador-campo">
+                    <label for="buscarPerdida">¿Qué te gustaría aprender?</label>
+                    <input id="buscarPerdida" name="q" type="search" placeholder="Ej.: java, selenium, testing" autocomplete="off">
+                </div>
+                <button class="boton boton--primario" type="submit">Buscar cursos</button>
+            </form>
+
+            <p class="error-acciones">
+                <a class="boton boton--primario" th:href="@{/}">Ir a la portada</a>
+                <a class="boton boton--contorno" th:href="@{/cursos}">Ver el catálogo</a>
+            </p>
+
+            <div class="error-sugerencias" th:if="${sugeridos != null and !#lists.isEmpty(sugeridos)}">
+                <h2>Cursos sugeridos</h2>
+                <div class="rejilla-cursos">
+                    <th:block th:each="curso : ${sugeridos}">
+                        <article th:replace="~{fragmentos/layout :: tarjetaCurso(${curso})}"></article>
+                    </th:block>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer th:replace="~{fragmentos/layout :: pie}"></footer>
+<th:block th:replace="~{fragmentos/layout :: scripts}"></th:block>
+
+</body>
+</html>
