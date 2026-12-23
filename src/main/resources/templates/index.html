@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragmentos/layout :: head('DevAula | Academia de programación', 'DevAula es una academia web de cursos de programación con proyectos prácticos, ruta de aprendizaje y pruebas automatizadas.')}"></head>
+<body class="pagina pagina--inicio">
+
+<a class="saltar-contenido" th:href="@{/#contenido}">Saltar al contenido principal</a>
+
+<header th:replace="~{fragmentos/layout :: cabecera('inicio')}"></header>
+
+<main id="contenido" tabindex="-1">
+
+    <!-- ===== Portada ===== -->
+    <section class="hero" aria-labelledby="tituloPortada">
+        <div class="contenedor hero-interior">
+            <div class="hero-texto">
+                <p class="etiqueta">Proyecto formativo · 2026-II</p>
+                <h1 id="tituloPortada">Aprende programación y testing construyendo proyectos reales</h1>
+                <p class="hero-descripcion">
+                    DevAula reúne cursos prácticos de Java, Spring Boot, automatización de pruebas y calidad de software.
+                    Empieza gratis y avanza a tu ritmo con una ruta clara.
+                </p>
+                <div class="hero-acciones">
+                    <a class="boton boton--primario boton--grande" th:href="@{/cursos}">Explorar cursos</a>
+                    <a class="boton boton--secundario boton--grande" th:href="@{/#cursosDestacados}">Ver cursos destacados</a>
+                </div>
+                <dl class="hero-datos">
+                    <div>
+                        <dt>Cursos disponibles</dt>
+                        <dd th:text="${totalCursos}">3</dd>
+                    </div>
+                    <div>
+                        <dt>Aprendizaje</dt>
+                        <dd>100 % práctico</dd>
+                    </div>
+                    <div>
+                        <dt>Tecnología</dt>
+                        <dd>Java 21 + Spring Boot</dd>
+                    </div>
+                </dl>
+            </div>
+
+            <div class="hero-codigo" aria-hidden="true">
+                <div class="hero-codigo-barra">
+                    <span></span><span></span><span></span>
+                    <em>CursoService.java</em>
+                </div>
+<pre><code>@Service
+public class CursoService {
+
+    public List&lt;Curso&gt; listarCursos() {
+        return cursoRepository.listar();
+    }
+
+    public List&lt;Curso&gt; listarDestacados() {
+        return catalogo.stream()
+                .filter(Curso::esDestacado)
+                .limit(3)
+                .toList();
+    }
+}</code></pre>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== Franja de calidad (capa visual v05) ===== -->
+    <section class="franja-calidad" aria-label="Compromisos de calidad DevAula">
+        <div class="contenedor">
+            <ul class="franja-lista">
+                <li><strong>100 % práctico</strong><span>Proyectos reales en cada curso</span></li>
+                <li><strong>6 cursos</strong><span>Tres niveles de aprendizaje</span></li>
+                <li><strong>Accesible</strong><span>HTML semántico y navegación por teclado</span></li>
+                <li><strong>Probado</strong><span>JUnit 5, Mockito, Postman y Selenium</span></li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- ===== Cursos destacados ===== -->
+    <section class="seccion" id="cursosDestacados" aria-labelledby="tituloDestacados">
+        <div class="contenedor">
+            <div class="seccion-cabecera">
+                <div>
+                    <p class="sobrelinea">Cursos destacados</p>
+                    <h2 id="tituloDestacados">Empieza por aquí</h2>
+                </div>
+                <a class="enlace-flecha" th:href="@{/cursos}">Ver todo el catálogo <span aria-hidden="true">→</span></a>
+            </div>
+
+            <div class="rejilla-cursos">
+                <th:block th:each="curso : ${cursosDestacados}">
+                    <article th:replace="~{fragmentos/layout :: tarjetaCurso(${curso})}"></article>
+                </th:block>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== Gestor de tareas ===== -->
+    <section class="seccion seccion--tareas" id="tareas" aria-labelledby="tituloTareas">
+        <div class="contenedor tareas-interior">
+            <div class="tareas-texto">
+                <p class="sobrelinea">Organiza tu estudio</p>
+                <h2 id="tituloTareas">Tu gestor de tareas</h2>
+                <p>Anota lo que quieres practicar esta semana, márcalo cuando lo termines y elimina lo que ya no necesites. Así construyes un hábito constante.</p>
+                <p class="tareas-contador" id="contadorTareas" role="status" aria-live="polite">
+                    <strong th:text="${tareasCompletadas + ' de ' + totalTareas}">0 de 0</strong> tareas completadas
+                </p>
+            </div>
+
+            <div class="tareas-panel">
+                <div class="alerta alerta--exito" role="status" th:if="${mensajeTareas != null}" th:text="${mensajeTareas}">Tarea creada.</div>
+                <div class="alerta alerta--error" role="alert" tabindex="-1" th:if="${errorTareas != null}" th:text="${errorTareas}">Error.</div>
+
+                <form id="formTarea" class="tarea-form" method="post" th:action="@{/tareas}" novalidate>
+                    <label for="tituloTarea">Nueva tarea</label>
+                    <div class="tarea-form-fila">
+                        <input id="tituloTarea" name="titulo" type="text" maxlength="80"
+                               placeholder="Ej.: Practicar pruebas con Mockito" th:value="${tituloTarea}" autocomplete="off">
+                        <button class="boton boton--primario" type="submit">Agregar</button>
+                    </div>
+                </form>
+
+                <ul class="lista-tareas" id="listaTareas" aria-label="Tareas registradas">
+                    <li th:each="tarea : ${tareas}" class="tarea"
+                        th:classappend="${tarea.completada} ? 'tarea--completada'"
+                        th:attr="data-completada=${tarea.completada ? 'true' : 'false'}">
+                        <span class="tarea-estado" aria-hidden="true" th:text="${tarea.completada ? '✓' : '○'}">○</span>
+                        <span class="tarea-titulo" th:text="${tarea.titulo}">Tarea</span>
+                        <span class="solo-lectores" th:text="${tarea.completada ? 'Completada' : 'Pendiente'}">Pendiente</span>
+                        <span class="tarea-acciones">
+                            <form method="post" th:action="@{/tareas/{id}/completar(id=${tarea.id})}">
+                                <button class="boton boton--pequeno boton--contorno btn-completar" type="submit"
+                                        th:text="${tarea.completada ? 'Reabrir' : 'Completar'}"
+                                        th:attr="aria-label=${(tarea.completada ? 'Marcar como pendiente: ' : 'Marcar como completada: ') + tarea.titulo}">Completar</button>
+                            </form>
+                            <form method="post" th:action="@{/tareas/{id}/eliminar(id=${tarea.id})}">
+                                <button class="boton boton--pequeno boton--peligro btn-eliminar" type="submit"
+                                        th:attr="aria-label=${'Eliminar tarea: ' + tarea.titulo}">Eliminar</button>
+                            </form>
+                        </span>
+                    </li>
+                </ul>
+
+                <p class="estado-vacio estado-vacio--pequeno" th:if="${#lists.isEmpty(tareas)}">
+                    Aún no tienes tareas. Escribe una arriba para empezar.
+                </p>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<footer th:replace="~{fragmentos/layout :: pie}"></footer>
+<th:block th:replace="~{fragmentos/layout :: jsonLdBase}"></th:block>
+<script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      "name": "DevAula · Academia de programación",
+      "isPartOf": { "@id": "https://devaula.edu.pe/#sitio" },
+      "description": "Cursos prácticos de Java, Spring Boot, testing y automatización."
+    }
+</script>
+<th:block th:replace="~{fragmentos/layout :: scripts}"></th:block>
+
+</body>
+</html>

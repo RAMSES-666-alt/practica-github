@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://devaula.edu.pe/sitemap.xml

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragmentos/layout :: head('Ruta de aprendizaje | DevAula', 'Recorrido por fases para aprender programación, desarrollo web y automatización de pruebas con DevAula.')}"></head>
+<body class="pagina pagina--ruta">
+
+<a class="saltar-contenido" th:href="@{/#contenido}">Saltar al contenido principal</a>
+
+<header th:replace="~{fragmentos/layout :: cabecera('ruta')}"></header>
+
+<main id="contenido" tabindex="-1">
+
+    <section class="cabecera-pagina">
+        <div class="contenedor">
+            <nav class="migas" aria-label="Ruta de navegación">
+                <ol>
+                    <li><a th:href="@{/}">Inicio</a></li>
+                    <li aria-current="page">Ruta de aprendizaje</li>
+                </ol>
+            </nav>
+            <p class="sobrelinea">Tu recorrido</p>
+            <h1>Ruta de aprendizaje</h1>
+            <p class="cabecera-pagina-texto">
+                Cuatro fases para pasar de los fundamentos de Java a la automatización profesional de pruebas.
+                Cada fase indica qué lograrás y con qué cursos puedes conseguirlo.
+            </p>
+        </div>
+    </section>
+
+    <section class="seccion" aria-label="Fases de la ruta">
+        <div class="contenedor">
+            <ol class="fases">
+                <li th:each="fase : ${fases}" class="fase">
+                    <div class="fase-numero" aria-hidden="true" th:text="${#numbers.formatInteger(fase.numero, 2)}">01</div>
+                    <div class="fase-contenido">
+                        <h2 th:text="${'Fase ' + fase.numero + ' · ' + fase.titulo}">Fase 1 · Título</h2>
+                        <p class="fase-descripcion" th:text="${fase.descripcion}">Descripción de la fase.</p>
+
+                        <h3>Al terminar esta fase podrás…</h3>
+                        <ul class="fase-resultados">
+                            <li th:each="resultado : ${fase.resultados}" th:text="${resultado}">Resultado esperado.</li>
+                        </ul>
+
+                        <h3>Cursos de esta fase</h3>
+                        <ul class="fase-cursos">
+                            <li th:each="curso : ${fase.cursos}">
+                                <a th:href="@{/cursos/{id}(id=${curso.id})}" th:text="${curso.titulo}">Curso</a>
+                                <span class="fase-curso-datos"
+                                      th:text="${'· ' + curso.nivel + ' · ' + curso.duracionHoras + ' horas'}">· Nivel · 20 horas</span>
+                            </li>
+                        </ul>
+                    </div>
+                </li>
+            </ol>
+
+            <div class="ruta-cta">
+                <div>
+                    <h2>¿Listo para empezar?</h2>
+                    <p>Elige tu primer curso o escríbenos si no sabes por dónde iniciar.</p>
+                </div>
+                <div class="ruta-cta-acciones">
+                    <a class="boton boton--primario" th:href="@{/cursos}">Explorar catálogo</a>
+                    <a class="boton boton--contorno" th:href="@{/contacto}">Hablar con el equipo</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<footer th:replace="~{fragmentos/layout :: pie}"></footer>
+<th:block th:replace="~{fragmentos/layout :: scripts}"></th:block>
+
+</body>
+</html>

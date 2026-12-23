@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragmentos/layout :: head(${curso.titulo + ' | DevAula'}, ${curso.resumen})}"></head>
+<body class="pagina pagina--detalle">
+
+<a class="saltar-contenido" th:href="@{/#contenido}">Saltar al contenido principal</a>
+
+<header th:replace="~{fragmentos/layout :: cabecera('cursos')}"></header>
+
+<main id="contenido" tabindex="-1">
+
+    <section class="detalle-hero">
+        <div class="contenedor">
+            <nav class="migas" aria-label="Ruta de navegación">
+                <ol>
+                    <li><a th:href="@{/}">Inicio</a></li>
+                    <li><a th:href="@{/cursos}">Cursos</a></li>
+                    <li aria-current="page" th:text="${curso.titulo}">Curso</li>
+                </ol>
+            </nav>
+
+            <div class="detalle-cabecera">
+                <div class="detalle-titulo">
+                    <p class="sobrelinea" th:text="${'Curso · ' + curso.nivel}">Curso · Nivel</p>
+                    <h1 th:text="${curso.titulo}">Título del curso</h1>
+                    <p class="detalle-intro" th:text="${curso.resumen}">Resumen del curso.</p>
+                    <ul class="detalle-meta" aria-label="Datos del curso">
+                        <li><strong>Nivel:</strong> <span th:text="${curso.nivel}">Principiante</span></li>
+                        <li><strong>Duración:</strong> <span th:text="${curso.duracionHoras + ' horas'}">20 horas</span></li>
+                        <li><strong>Valoración:</strong> <span aria-hidden="true">★</span>
+                            <span th:text="${#numbers.formatDecimal(curso.valoracion, 1, 1)}">4.8</span> / 5</li>
+                        <li><strong>Instructor:</strong> <span th:text="${curso.instructor}">Carlos Pérez</span></li>
+                    </ul>
+                    <ul class="tarjeta-tematicas" aria-label="Temáticas del curso">
+                        <li th:each="tematica : ${curso.tematicas}" class="chip" th:text="${tematica}">Java</li>
+                    </ul>
+                </div>
+
+                <aside class="panel-inscripcion" aria-labelledby="tituloInscripcion">
+                    <h2 id="tituloInscripcion" class="panel-titulo">Inscripción</h2>
+                    <p class="panel-precio" th:text="${curso.precio <= 0 ? 'Gratis' : 'S/ ' + #numbers.formatDecimal(curso.precio, 1, 2)}">Gratis</p>
+                    <p class="panel-nota">Acceso de por vida · Certificado al completar el 100 % de las evaluaciones.</p>
+                    <button type="button" class="boton boton--primario boton--ancho" id="btnInscribir">Inscribirme ahora</button>
+                    <p class="alerta alerta--exito" id="estadoInscripcion" role="status" aria-live="polite" hidden></p>
+                    <button type="button" class="boton boton--contorno boton--ancho" id="btnCompartir"
+                            th:attr="data-titulo=${curso.titulo}, data-url=@{/cursos/{id}(id=${curso.id})}">Compartir curso</button>
+                    <p class="aviso" id="estadoCompartir" role="status" aria-live="polite"></p>
+                </aside>
+            </div>
+        </div>
+    </section>
+
+    <section class="seccion seccion--compacta" aria-label="Contenido del curso">
+        <div class="contenedor detalle-cuerpo">
+            <article class="detalle-bloque">
+                <h2>Descripción del curso</h2>
+                <p th:text="${curso.descripcion}">Descripción del curso.</p>
+            </article>
+
+            <article class="detalle-bloque">
+                <h2>Al terminar podrás…</h2>
+                <p class="detalle-meta-texto" th:text="${curso.meta}">Objetivo del curso.</p>
+            </article>
+
+            <details class="temario" open>
+                <summary>
+                    <span class="temario-titulo">Temario del curso</span>
+                    <span class="temario-cuenta" th:text="${#lists.size(curso.temario) + ' módulos'}">5 módulos</span>
+                </summary>
+                <ol class="temario-lista">
+                    <li th:each="modulo : ${curso.temario}" th:text="${modulo}">Módulo del curso</li>
+                </ol>
+            </details>
+
+            <p class="detalle-volver">
+                <a class="enlace-flecha" th:href="@{/cursos}"><span aria-hidden="true">←</span> Volver al catálogo de cursos</a>
+            </p>
+        </div>
+    </section>
+
+</main>
+
+<footer th:replace="~{fragmentos/layout :: pie}"></footer>
+<script type="application/ld+json" th:inline="text">
+    {
+      "@context": "https://schema.org",
+      "@type": "Course",
+      "name": "[[${curso.titulo}]]",
+      "description": "[[${curso.resumen}]]",
+      "inLanguage": "es-PE",
+      "provider": { "@type": "Organization", "name": "DevAula", "@id": "https://devaula.edu.pe/#organizacion" },
+      "offers": {
+        "@type": "Offer",
+        "price": "[[${curso.precio}]]",
+        "priceCurrency": "PEN",
+        "availability": "https://schema.org/InStock"
+      }
+    }
+</script>
+<th:block th:replace="~{fragmentos/layout :: scripts}"></th:block>
+
+</body>
+</html>

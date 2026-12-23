@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragmentos/layout :: head('Cursos | DevAula', 'Explora el catálogo de cursos de programación, testing y calidad de software de DevAula.')}"></head>
+<body class="pagina pagina--cursos">
+
+<a class="saltar-contenido" th:href="@{/#contenido}">Saltar al contenido principal</a>
+
+<header th:replace="~{fragmentos/layout :: cabecera('cursos')}"></header>
+
+<main id="contenido" tabindex="-1">
+
+    <section class="cabecera-pagina">
+        <div class="contenedor">
+            <nav class="migas" aria-label="Ruta de navegación">
+                <ol>
+                    <li><a th:href="@{/}">Inicio</a></li>
+                    <li aria-current="page">Cursos</li>
+                </ol>
+            </nav>
+            <p class="sobrelinea">Catálogo</p>
+            <h1>Catálogo de cursos</h1>
+            <p class="cabecera-pagina-texto">
+                Busca por tema, instructor o tecnología y filtra por nivel.
+                Tenemos <span th:text="${#lists.size(cursos) + ' cursos disponibles'}">6 cursos disponibles</span> para ti.
+            </p>
+        </div>
+    </section>
+
+    <section class="seccion" aria-label="Buscador y listado de cursos">
+        <div class="contenedor">
+
+            <form class="buscador" method="get" th:action="@{/cursos}" role="search">
+                <div class="buscador-campo">
+                    <label for="buscarCursos">Buscar curso</label>
+                    <input id="buscarCursos" name="q" type="search" data-testid="buscador-cursos" th:value="${q}"
+                           placeholder="Ej.: java, selenium, testing" autocomplete="off">
+                </div>
+                <input type="hidden" name="nivel" th:value="${nivelActivo}">
+                <button class="boton boton--primario" type="submit" data-testid="boton-buscar">Buscar</button>
+                <a class="boton boton--texto" th:if="${q != '' or nivelActivo != ''}" th:href="@{/cursos}">Limpiar filtros</a>
+            </form>
+
+            <nav class="filtros-nivel" aria-label="Filtrar por nivel">
+                <span class="filtros-etiqueta">Nivel:</span>
+                <a th:href="@{/cursos(q=${q})}" th:classappend="${nivelActivo == ''} ? 'activo'"
+                   data-testid="filtro-todos"
+                   th:attr="aria-current=${nivelActivo == '' ? 'true' : null}">Todos</a>
+                <a th:each="nivel : ${niveles}" th:href="@{/cursos(q=${q}, nivel=${nivel})}"
+                   th:classappend="${nivelActivo == nivel} ? 'activo'" th:text="${nivel}"
+                   th:attr=" data-testid=${'filtro-' + #strings.toLowerCase(nivel)}, aria-current=${nivelActivo == nivel ? 'true' : null}">Nivel</a>
+            </nav>
+
+            <p class="resultado-conteo" role="status" aria-live="polite">
+                <span th:text="${#lists.size(cursos)}">6</span>
+                <span th:text="${#lists.size(cursos) == 1 ? 'curso encontrado' : 'cursos encontrados'}">cursos encontrados</span>
+                <span th:if="${q != ''}"> para «<strong th:text="${q}">java</strong>»</span>
+                <span th:if="${nivelActivo != ''}"> en nivel <strong th:text="${nivelActivo}">Principiante</strong></span>
+            </p>
+
+            <div class="estado-vacio" th:if="${#lists.isEmpty(cursos)}">
+                <h2>No encontramos cursos con esos filtros</h2>
+                <p role="status" aria-live="polite">Prueba con otra palabra clave, cambia el nivel o revisa todo el catálogo disponible.</p>
+                <a class="boton boton--primario" th:href="@{/cursos}">Ver todo el catálogo</a>
+            </div>
+
+            <div class="rejilla-cursos" th:if="${!#lists.isEmpty(cursos)}">
+                <th:block th:each="curso : ${cursos}">
+                    <article th:replace="~{fragmentos/layout :: tarjetaCurso(${curso})}"></article>
+                </th:block>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<footer th:replace="~{fragmentos/layout :: pie}"></footer>
+<script type="application/ld+json" th:inline="text">
+    {
+      "@context": "https://schema.org",
+      "@type": "CollectionPage",
+      "name": "Catálogo de cursos de DevAula",
+      "isPartOf": { "@id": "https://devaula.edu.pe/#sitio" },
+      "mainEntity": {
+        "@type": "ItemList",
+        "numberOfItems": [[${#lists.size(cursos)}]]
+      }
+    }
+</script>
+<th:block th:replace="~{fragmentos/layout :: scripts}"></th:block>
+
+</body>
+</html>

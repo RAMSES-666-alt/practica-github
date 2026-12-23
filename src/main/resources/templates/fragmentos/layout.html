@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<head th:fragment="head(titulo, descripcion)">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="${titulo}">DevAula · Academia de programación</title>
+    <meta name="description" th:content="${descripcion}">
+    <meta name="theme-color" content="#0f766e">
+    <!-- Metadatos sociales (Open Graph y Twitter Card) -->
+    <meta property="og:site_name" content="DevAula">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="es_PE">
+    <meta property="og:title" th:content="${titulo}">
+    <meta property="og:description" th:content="${descripcion}">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" th:content="${titulo}">
+    <meta name="twitter:description" th:content="${descripcion}">
+    <link rel="icon" type="image/svg+xml" th:href="@{/favicon.svg}">
+    <link rel="stylesheet" th:href="@{/css/estilos.css(v=${cssVersion != null ? cssVersion : '16'})}">
+</head>
+
+<body>
+
+<!-- ===== Cabecera y navegación principal ===== -->
+<header th:fragment="cabecera(activa)" class="cabecera-sitio">
+    <div class="contenedor cabecera-interior">
+        <a class="marca" th:href="@{/}" aria-label="DevAula, ir a la página de inicio">
+            <span class="marca-icono" aria-hidden="true">&lt;/&gt;</span>
+            <span class="marca-texto">Dev<span>Aula</span></span>
+        </a>
+
+        <button type="button" class="boton-menu" id="botonMenu" aria-expanded="false"
+                aria-controls="menuPrincipal" aria-label="Abrir menú de navegación">
+            <span class="boton-menu-linea" aria-hidden="true"></span>
+            <span class="boton-menu-linea" aria-hidden="true"></span>
+            <span class="boton-menu-linea" aria-hidden="true"></span>
+        </button>
+
+        <nav class="nav-principal" id="menuPrincipal" aria-label="Navegación principal">
+            <ul class="nav-lista">
+                <li>
+                    <a th:href="@{/}" th:classappend="${activa == 'inicio'} ? 'activo'"
+                       th:attr="aria-current=${activa == 'inicio' ? 'page' : null}">Inicio</a>
+                </li>
+                <li>
+                    <a th:href="@{/cursos}" th:classappend="${activa == 'cursos'} ? 'activo'"
+                       th:attr="aria-current=${activa == 'cursos' ? 'page' : null}">Cursos</a>
+                </li>
+                <li>
+                    <a th:href="@{/ruta}" th:classappend="${activa == 'ruta'} ? 'activo'"
+                       th:attr="aria-current=${activa == 'ruta' ? 'page' : null}">Ruta</a>
+                </li>
+                <li>
+                    <a th:href="@{/acerca}" th:classappend="${activa == 'acerca'} ? 'activo'"
+                       th:attr="aria-current=${activa == 'acerca' ? 'page' : null}">Acerca de</a>
+                </li>
+                <li>
+                    <a th:href="@{/contacto}" th:classappend="${activa == 'contacto'} ? 'activo'"
+                       th:attr="aria-current=${activa == 'contacto' ? 'page' : null}">Contacto</a>
+                </li>
+            </ul>
+        </nav>
+
+        <div class="acciones-cabecera">
+            <a class="boton boton--primario boton--pequeno" th:href="@{/cursos}">Empezar gratis</a>
+        </div>
+    </div>
+</header>
+
+<!-- ===== Pie de página ===== -->
+<footer th:fragment="pie" class="pie-sitio">
+    <div class="contenedor pie-interior">
+        <div class="pie-marca">
+            <p class="marca marca--pie">
+                <span class="marca-icono" aria-hidden="true">&lt;/&gt;</span>
+                <span class="marca-texto">Dev<span>Aula</span></span>
+            </p>
+            <p class="pie-descripcion">
+                Academia web de cursos de programación creada como proyecto formativo de la unidad didáctica
+                Testing y Automatización de Pruebas Funcionales.
+            </p>
+        </div>
+
+        <nav class="pie-columna" aria-label="Enlaces de exploración">
+            <h2 class="pie-titulo">Explora</h2>
+            <ul>
+                <li><a th:href="@{/}">Inicio</a></li>
+                <li><a th:href="@{/cursos}">Cursos</a></li>
+                <li><a th:href="@{/ruta}">Ruta de aprendizaje</a></li>
+            </ul>
+        </nav>
+
+        <nav class="pie-columna" aria-label="Atención y contacto">
+            <h2 class="pie-titulo">Atención</h2>
+            <ul>
+                <li><a th:href="@{/contacto}">Contacto</a></li>
+                <li><a th:href="@{/acerca}">Acerca de</a></li>
+            </ul>
+        </nav>
+
+        <div class="pie-columna">
+            <h2 class="pie-titulo">Tecnologías</h2>
+            <ul>
+                <li>Java 21 · Spring Boot 4.2</li>
+                <li>Thymeleaf · JUnit 5 · Mockito</li>
+            </ul>
+        </div>
+    </div>
+    <div class="contenedor pie-inferior">
+        <p>© 2026 DevAula · Proyecto formativo IESTP Manuel Núñez Butrón</p>
+        <p class="pie-version">Diseño v<span th:text="${cssVersion != null ? cssVersion : '16'}">05</span> · Java 21</p>
+    </div>
+</footer>
+
+<!-- ===== Tarjeta de curso reutilizable ===== -->
+<article th:fragment="tarjetaCurso(curso)" class="tarjeta-curso"
+         th:attr="aria-labelledby='titulo-curso-' + ${curso.id}">
+    <div class="tarjeta-cabecera">
+        <span class="nivel" th:classappend="'nivel--' + ${#strings.toLowerCase(curso.nivel)}"
+              th:text="${curso.nivel}">Nivel</span>
+        <span class="valoracion" th:attr="aria-label=${'Valoración: ' + curso.valoracion + ' de 5'}">
+            <span aria-hidden="true">★</span>
+            <span th:text="${#numbers.formatDecimal(curso.valoracion, 1, 1)}">4.8</span>
+        </span>
+    </div>
+    <h3 class="tarjeta-titulo" th:id="'titulo-curso-' + ${curso.id}" th:text="${curso.titulo}">Título del curso</h3>
+    <p class="tarjeta-resumen" th:text="${curso.resumen}">Resumen del curso.</p>
+    <ul class="tarjeta-tematicas" aria-label="Temáticas del curso">
+        <li th:each="tematica : ${curso.tematicas}" class="chip" th:text="${tematica}">Java</li>
+    </ul>
+    <dl class="tarjeta-datos">
+        <div>
+            <dt>Duración</dt>
+            <dd th:text="${curso.duracionHoras + ' horas'}">20 horas</dd>
+        </div>
+        <div>
+            <dt>Instructor</dt>
+            <dd th:text="${curso.instructor}">Instructor</dd>
+        </div>
+    </dl>
+    <div class="tarjeta-pie">
+        <span class="precio" th:text="${curso.precio <= 0 ? 'Gratis' : 'S/ ' + #numbers.formatDecimal(curso.precio, 1, 2)}">Gratis</span>
+        <a class="boton boton--primario boton--pequeno" th:href="@{/cursos/{id}(id=${curso.id})}"
+           th:attr="aria-label=${'Ver detalle de ' + curso.titulo}">Ver curso</a>
+    </div>
+</article>
+
+<!-- ===== Datos estructurados JSON-LD de organización y sitio ===== -->
+<th:block th:fragment="jsonLdBase">
+    <script type="application/ld+json">
+        {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "Organization",
+              "@id": "https://devaula.edu.pe/#organizacion",
+              "name": "DevAula",
+              "description": "Academia web de cursos de programación, testing y calidad de software.",
+              "email": "hola@devaula.edu.pe",
+              "telephone": "+51 951 000 000",
+              "address": {
+                "@type": "PostalAddress",
+                "addressLocality": "Juliaca",
+                "addressRegion": "Puno",
+                "addressCountry": "PE"
+              }
+            },
+            {
+              "@type": "WebSite",
+              "@id": "https://devaula.edu.pe/#sitio",
+              "name": "DevAula",
+              "url": "https://devaula.edu.pe/",
+              "inLanguage": "es-PE",
+              "publisher": { "@id": "https://devaula.edu.pe/#organizacion" }
+            }
+          ]
+        }
+    </script>
+</th:block>
+
+<!-- ===== Scripts comunes ===== -->
+<th:block th:fragment="scripts">
+    <script th:src="@{/js/app.js(v=${cssVersion != null ? cssVersion : '16'})}" defer></script>
+</th:block>
+
+</body>
+</html>

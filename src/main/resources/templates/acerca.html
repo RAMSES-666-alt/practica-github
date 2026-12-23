@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragmentos/layout :: head('Acerca de | DevAula', 'Conoce la misión, visión, metodología, instructores y datos del proyecto DevAula.')}"></head>
+<body class="pagina pagina--acerca">
+
+<a class="saltar-contenido" th:href="@{/#contenido}">Saltar al contenido principal</a>
+
+<header th:replace="~{fragmentos/layout :: cabecera('acerca')}"></header>
+
+<main id="contenido" tabindex="-1">
+
+    <section class="cabecera-pagina">
+        <div class="contenedor">
+            <nav class="migas" aria-label="Ruta de navegación">
+                <ol>
+                    <li><a th:href="@{/}">Inicio</a></li>
+                    <li aria-current="page">Acerca de</li>
+                </ol>
+            </nav>
+            <p class="sobrelinea">Quiénes somos</p>
+            <h1>Acerca de DevAula</h1>
+            <p class="cabecera-pagina-texto">
+                DevAula es una academia web de cursos de programación creada como proyecto formativo.
+                Combinamos contenido claro, práctica guiada y pruebas automatizadas para que aprender a programar sea tangible.
+            </p>
+        </div>
+    </section>
+
+    <section class="seccion" aria-label="Misión, visión y metodología">
+        <div class="contenedor">
+            <div class="acerca-grid">
+                <article class="acerca-card">
+                    <h2>Nuestra misión</h2>
+                    <p>Acercar la programación y el testing de calidad a estudiantes de la región con cursos prácticos, accesibles y actualizados.</p>
+                </article>
+                <article class="acerca-card">
+                    <h2>Nuestra visión</h2>
+                    <p>Ser la academia de referencia para quienes empiezan en desarrollo de software y quieren trabajar con estándares profesionales de prueba.</p>
+                </article>
+                <article class="acerca-card">
+                    <h2>Metodología ABP</h2>
+                    <p>Aprendizaje Basado en Proyectos: cada semana sumas funcionalidad, pruebas y documentación a una aplicación real como esta.</p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <section class="seccion seccion--compacta" aria-labelledby="tituloInstructores">
+        <div class="contenedor">
+            <h2 id="tituloInstructores">Nuestro equipo docente</h2>
+            <p class="acerca-intro">
+                <span th:text="${instructores.size()}">5</span> instructores acompañan los
+                <span th:text="${totalCursos}">6</span> cursos del catálogo.
+            </p>
+            <ul class="instructor-lista">
+                <li th:each="instructor : ${instructores}" class="instructor">
+                    <span class="instructor-avatar" aria-hidden="true" th:text="${#strings.substring(instructor, 0, 1)}">A</span>
+                    <span class="instructor-nombre" th:text="${instructor}">Nombre del instructor</span>
+                </li>
+            </ul>
+        </div>
+    </section>
+
+    <section class="seccion seccion--compacta" aria-labelledby="tituloProyecto">
+        <div class="contenedor">
+            <div class="acerca-proyecto">
+                <h2 id="tituloProyecto">Datos del proyecto</h2>
+                <dl class="proyecto-datos">
+                    <div><dt>Institución</dt><dd>IESTP «Manuel Núñez Butrón» – Juliaca</dd></div>
+                    <div><dt>Unidad didáctica</dt><dd>Testing y Automatización de Pruebas Funcionales</dd></div>
+                    <div><dt>Periodo</dt><dd>2026-II</dd></div>
+                    <div><dt>Docente</dt><dd>M.C. Ing. Dayvis Víctor Farfán Gavancho</dd></div>
+                    <div><dt>Stack</dt><dd>Java 21 · Spring Boot 4.2 · Thymeleaf · JUnit 5 · Mockito</dd></div>
+                    <div><dt>Enfoque</dt><dd>Proyecto formativo de 16 semanas en 16 ramas</dd></div>
+                </dl>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<footer th:replace="~{fragmentos/layout :: pie}"></footer>
+<th:block th:replace="~{fragmentos/layout :: scripts}"></th:block>
+
+</body>
+</html>

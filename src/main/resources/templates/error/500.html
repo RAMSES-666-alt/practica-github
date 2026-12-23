@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragmentos/layout :: head('Error interno | DevAula', 'Ocurrió un error inesperado en DevAula. Vuelve al inicio o inténtalo nuevamente en unos minutos.')}"></head>
+<body class="pagina pagina--error">
+
+<a class="saltar-contenido" th:href="@{/#contenido}">Saltar al contenido principal</a>
+
+<header th:replace="~{fragmentos/layout :: cabecera('')}"></header>
+
+<main id="contenido" tabindex="-1">
+    <section class="seccion">
+        <div class="contenedor error-caja">
+            <p class="error-codigo" aria-hidden="true">500</p>
+            <h1>Algo salió mal de nuestro lado</h1>
+            <p class="error-texto">
+                Tuvimos un problema interno al procesar tu solicitud. Ya estamos trabajando en ello;
+                mientras tanto puedes volver a la portada o explorar el catálogo.
+            </p>
+            <p class="error-acciones">
+                <a class="boton boton--primario" th:href="@{/}">Ir a la portada</a>
+                <a class="boton boton--contorno" th:href="@{/cursos}">Ver el catálogo</a>
+                <a class="boton boton--contorno" th:href="@{/contacto}">Reportar el problema</a>
+            </p>
+        </div>
+    </section>
+</main>
+
+<footer th:replace="~{fragmentos/layout :: pie}"></footer>
+<th:block th:replace="~{fragmentos/layout :: scripts}"></th:block>
+
+</body>
+</html>
